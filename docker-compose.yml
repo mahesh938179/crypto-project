@@ -1,0 +1,14 @@
+version: "3.8"
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: sqlite:///./crypto.db
+      SECRET_KEY: dev-secret-key-change-in-production-32chars
+      FRONTEND_URL: http://localhost:5173
+    volumes:
+      - ./backend/crypto.db:/app/crypto.db
+    restart: unless-stopped
